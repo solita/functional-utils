@@ -1406,4 +1406,23 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
             }
         });
     }
+
+    /**
+     * @return lens targetting field 45 of a tuple.
+     */
+    public static final <T> Lens<_45<T>,T> _45() {
+        return new Lens<_45<T>, T>(new java.util.function.Function<_45<T>, T>() {
+            public T apply(_45<T> t) {
+                return t.get_45();
+            }
+        }, new BiFunction<_45<T>, java.util.function.Function<T,T>, _45<T>>() {
+            @SuppressWarnings("unchecked")
+            @Override
+            public _45<T> apply(_45<T> t, java.util.function.Function<T, T> f) {
+                Object[] vs = ((Tuple)t).toArray();
+                vs[44] = f.apply(t.get_45());
+                return (_45<T>) Tuple.of(vs);
+            }
+        });
+    }
 }
