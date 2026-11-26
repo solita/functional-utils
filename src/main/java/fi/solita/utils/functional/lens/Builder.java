@@ -63,6 +63,7 @@ import fi.solita.utils.functional.Apply42;
 import fi.solita.utils.functional.Apply43;
 import fi.solita.utils.functional.Apply44;
 import fi.solita.utils.functional.Apply45;
+import fi.solita.utils.functional.Apply46;
 import fi.solita.utils.functional.Apply5;
 import fi.solita.utils.functional.Apply6;
 import fi.solita.utils.functional.Apply7;
@@ -113,6 +114,7 @@ import fi.solita.utils.functional.Tuple42;
 import fi.solita.utils.functional.Tuple43;
 import fi.solita.utils.functional.Tuple44;
 import fi.solita.utils.functional.Tuple45;
+import fi.solita.utils.functional.Tuple46;
 import fi.solita.utils.functional.Tuple5;
 import fi.solita.utils.functional.Tuple6;
 import fi.solita.utils.functional.Tuple7;
@@ -1749,4 +1751,59 @@ public final class Builder<T> {
                     ? extends java.util.function.Function<? super T,F45>> members, Apply45<? super F1, ? super F2, ? super F3, ? super F4, ? super F5, ? super F6, ? super F7, ? super F8, ? super F9, ? super F10, ? super F11, ? super F12, ? super F13, ? super F14, ? super F15, ? super F16, ? super F17, ? super F18, ? super F19, ? super F20, ? super F21, ? super F22, ? super F23, ? super F24, ? super F25, ? super F26, ? super F27, ? super F28, ? super F29, ? super F30, ? super F31, ? super F32, ? super F33, ? super F34, ? super F35, ? super F36, ? super F37, ? super F38, ? super F39, ? super F40, ? super F41, ? super F42, ? super F43, ? super F44, ? super F45, T> constructor) {
         return newBuilder(Tuple.asList(members), Function.of(constructor));
     }
+
+    public static <T,F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46> Builder<T> of(
+            Tuple46<? extends java.util.function.Function<? super T,F1>,
+                    ? extends java.util.function.Function<? super T,F2>,
+                    ? extends java.util.function.Function<? super T,F3>,
+                    ? extends java.util.function.Function<? super T,F4>,
+                    ? extends java.util.function.Function<? super T,F5>,
+                    ? extends java.util.function.Function<? super T,F6>,
+                    ? extends java.util.function.Function<? super T,F7>,
+                    ? extends java.util.function.Function<? super T,F8>,
+                    ? extends java.util.function.Function<? super T,F9>,
+                    ? extends java.util.function.Function<? super T,F10>,
+                    ? extends java.util.function.Function<? super T,F11>,
+                    ? extends java.util.function.Function<? super T,F12>,
+                    ? extends java.util.function.Function<? super T,F13>,
+                    ? extends java.util.function.Function<? super T,F14>,
+                    ? extends java.util.function.Function<? super T,F15>,
+                    ? extends java.util.function.Function<? super T,F16>,
+                    ? extends java.util.function.Function<? super T,F17>,
+                    ? extends java.util.function.Function<? super T,F18>,
+                    ? extends java.util.function.Function<? super T,F19>,
+                    ? extends java.util.function.Function<? super T,F20>,
+                    ? extends java.util.function.Function<? super T,F21>,
+                    ? extends java.util.function.Function<? super T,F22>,
+                    ? extends java.util.function.Function<? super T,F23>,
+                    ? extends java.util.function.Function<? super T,F24>,
+                    ? extends java.util.function.Function<? super T,F25>,
+                    ? extends java.util.function.Function<? super T,F26>,
+                    ? extends java.util.function.Function<? super T,F27>,
+                    ? extends java.util.function.Function<? super T,F28>,
+                    ? extends java.util.function.Function<? super T,F29>,
+                    ? extends java.util.function.Function<? super T,F30>,
+                    ? extends java.util.function.Function<? super T,F31>,
+                    ? extends java.util.function.Function<? super T,F32>,
+                    ? extends java.util.function.Function<? super T,F33>,
+                    ? extends java.util.function.Function<? super T,F34>,
+                    ? extends java.util.function.Function<? super T,F35>,
+                    ? extends java.util.function.Function<? super T,F36>,
+                    ? extends java.util.function.Function<? super T,F37>,
+                    ? extends java.util.function.Function<? super T,F38>,
+                    ? extends java.util.function.Function<? super T,F39>,
+                    ? extends java.util.function.Function<? super T,F40>,
+                    ? extends java.util.function.Function<? super T,F41>,
+                    ? extends java.util.function.Function<? super T,F42>,
+                    ? extends java.util.function.Function<? super T,F43>,
+                    ? extends java.util.function.Function<? super T,F44>,
+                    ? extends java.util.function.Function<? super T,F45>,
+                    ? extends java.util.function.Function<? super T,F46>> members, final Apply46<? super F1,? super F2,? super F3,? super F4,? super F5,? super F6,? super F7,? super F8,? super F9,? super F10,? super F11,? super F12,? super F13,? super F14,? super F15,? super F16,? super F17,? super F18,? super F19,? super F20,? super F21,? super F22,? super F23,? super F24,? super F25,? super F26,? super F27,? super F28,? super F29,? super F30,? super F31,? super F32,? super F33,? super F34,? super F35,? super F36,? super F37,? super F38,? super F39,? super F40,? super F41,? super F42,? super F43,? super F44,? super F45,? super F46,T> constructor) {
+        return newBuilder(Tuple.asList(members), new java.util.function.Function<Object[],T>() {
+            @SuppressWarnings("unchecked")
+            public T apply(Object[] t) {
+                return constructor.apply((F1)t[0], (F2)t[1], (F3)t[2], (F4)t[3], (F5)t[4], (F6)t[5], (F7)t[6], (F8)t[7], (F9)t[8], (F10)t[9], (F11)t[10], (F12)t[11], (F13)t[12], (F14)t[13], (F15)t[14], (F16)t[15], (F17)t[16], (F18)t[17], (F19)t[18], (F20)t[19], (F21)t[20], (F22)t[21], (F23)t[22], (F24)t[23], (F25)t[24], (F26)t[25], (F27)t[26], (F28)t[27], (F29)t[28], (F30)t[29], (F31)t[30], (F32)t[31], (F33)t[32], (F34)t[33], (F35)t[34], (F36)t[35], (F37)t[36], (F38)t[37], (F39)t[38], (F40)t[39], (F41)t[40], (F42)t[41], (F43)t[42], (F44)t[43], (F45)t[44], (F46)t[45]);
+            }});
+    }
+
 }
