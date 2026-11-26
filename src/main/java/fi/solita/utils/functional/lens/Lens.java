@@ -1485,4 +1485,20 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
             }
         });
     }
+
+    public static final <T> Lens<_50<T>,T> _50() {
+        return new Lens<_50<T>, T>(new java.util.function.Function<_50<T>, T>() {
+            public T apply(_50<T> t) {
+                return t.get_50();
+            }
+        }, new BiFunction<_50<T>, java.util.function.Function<T,T>, _50<T>>() {
+            @SuppressWarnings("unchecked")
+            public _50<T> apply(_50<T> t, java.util.function.Function<T, T> f) {
+                Object[] vs = ((Tuple)t).toArray();
+                vs[49] = f.apply(t.get_50());
+                return (_50<T>) Tuple.of(vs);
+            }
+        });
+    }
+
 }
