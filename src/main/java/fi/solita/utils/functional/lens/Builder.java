@@ -74,7 +74,6 @@ import fi.solita.utils.functional.Apply7;
 import fi.solita.utils.functional.Apply8;
 import fi.solita.utils.functional.Apply9;
 import fi.solita.utils.functional.Collections;
-import fi.solita.utils.functional.Function;
 import fi.solita.utils.functional.Pair;
 import fi.solita.utils.functional.Tuple;
 import fi.solita.utils.functional.Tuple0;
@@ -1757,7 +1756,11 @@ public final class Builder<T> {
                     ? extends java.util.function.Function<? super T,F43>,
                     ? extends java.util.function.Function<? super T,F44>,
                     ? extends java.util.function.Function<? super T,F45>> members, Apply45<? super F1, ? super F2, ? super F3, ? super F4, ? super F5, ? super F6, ? super F7, ? super F8, ? super F9, ? super F10, ? super F11, ? super F12, ? super F13, ? super F14, ? super F15, ? super F16, ? super F17, ? super F18, ? super F19, ? super F20, ? super F21, ? super F22, ? super F23, ? super F24, ? super F25, ? super F26, ? super F27, ? super F28, ? super F29, ? super F30, ? super F31, ? super F32, ? super F33, ? super F34, ? super F35, ? super F36, ? super F37, ? super F38, ? super F39, ? super F40, ? super F41, ? super F42, ? super F43, ? super F44, ? super F45, T> constructor) {
-        return newBuilder(Tuple.asList(members), Function.of(constructor));
+        return newBuilder(Tuple.asList(members), new java.util.function.Function<Object[],T>() {
+            @SuppressWarnings("unchecked")
+            public T apply(Object[] t) {
+                return constructor.apply((F1)t[0], (F2)t[1], (F3)t[2], (F4)t[3], (F5)t[4], (F6)t[5], (F7)t[6], (F8)t[7], (F9)t[8], (F10)t[9], (F11)t[10], (F12)t[11], (F13)t[12], (F14)t[13], (F15)t[14], (F16)t[15], (F17)t[16], (F18)t[17], (F19)t[18], (F20)t[19], (F21)t[20], (F22)t[21], (F23)t[22], (F24)t[23], (F25)t[24], (F26)t[25], (F27)t[26], (F28)t[27], (F29)t[28], (F30)t[29], (F31)t[30], (F32)t[31], (F33)t[32], (F34)t[33], (F35)t[34], (F36)t[35], (F37)t[36], (F38)t[37], (F39)t[38], (F40)t[39], (F41)t[40], (F42)t[41], (F43)t[42], (F44)t[43], (F45)t[44]);
+            }});
     }
 
     public static <T,F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46> Builder<T> of(

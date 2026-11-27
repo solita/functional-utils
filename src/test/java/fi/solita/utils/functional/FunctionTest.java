@@ -2,20 +2,63 @@ package fi.solita.utils.functional;
 
 import static fi.solita.utils.functional.Function.__;
 import static fi.solita.utils.functional.Function.___;
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
 import static org.junit.Assert.fail;
 
+import java.lang.reflect.Method;
+import java.lang.reflect.Proxy;
+import java.util.Arrays;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
 import org.junit.Test;
 
 public class FunctionTest {
+
+    @Test
+    public void highArityFactoriesAndPartialApplicationPreserveArgumentOrder() throws Exception {
+        java.util.function.Function<Tuple, Object[]> toArray = Tuple::toArray;
+        for (int arity = 45; arity <= 50; arity++) {
+            Class<?> apply = Class.forName(Function.class.getPackage().getName() + ".Apply" + arity);
+            Object constructor = Proxy.newProxyInstance(apply.getClassLoader(), new Class<?>[] {apply},
+                (proxy, method, args) -> args);
+            Object wrapped = Function.class.getMethod("of", apply).invoke(null, constructor);
+            Class<?> function = Class.forName(Function.class.getPackage().getName() + ".Function" + arity);
+            Class<?>[] parameterTypes = new Class<?>[arity];
+            Arrays.fill(parameterTypes, Object.class);
+            Method invoke = function.getMethod("apply", parameterTypes);
+            Object[] arguments = IntStream.range(0, arity).boxed().toArray();
+            assertArrayEquals(arguments, (Object[]) invoke.invoke(wrapped, arguments));
+
+            Object[] placeholders = new Object[arity];
+            Arrays.fill(placeholders, __);
+            Object partial = function.getDeclaredMethod("partial", java.util.function.Function.class, Object[].class)
+                .invoke(null, toArray, placeholders);
+            assertArrayEquals(arguments, (Object[]) invoke.invoke(partial, arguments));
+
+            Object second = PartialApplicationHelper.makeSecondFunc(toArray, arguments);
+            assertArrayEquals(arguments, (Object[]) invoke.invoke(second, arguments));
+
+            if (arity < 50) {
+                Object[] splitPositions = Arrays.copyOf(placeholders, arity + 1);
+                Object split = function.getDeclaredMethod("split", java.util.function.Function.class, Object[].class)
+                    .invoke(null, toArray, splitPositions);
+                @SuppressWarnings("unchecked")
+                java.util.function.Function<Integer, Object[]> last =
+                    (java.util.function.Function<Integer, Object[]>) invoke.invoke(split, arguments);
+                Object[] expected = Arrays.copyOf(arguments, arity + 1);
+                expected[arity] = arity;
+                assertArrayEquals(expected, last.apply(arity));
+            }
+        }
+    }
 
     @Test
     public void testOfValue() {

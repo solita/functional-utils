@@ -1426,6 +1426,9 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
         });
     }
 
+    /**
+     * @return lens targetting field 46 of a tuple.
+     */
     public static final <T> Lens<_46<T>,T> _46() {
         return new Lens<_46<T>, T>(new java.util.function.Function<_46<T>, T>() {
             public T apply(_46<T> t) {
@@ -1433,6 +1436,7 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
             }
         }, new BiFunction<_46<T>, java.util.function.Function<T,T>, _46<T>>() {
             @SuppressWarnings("unchecked")
+            @Override
             public _46<T> apply(_46<T> t, java.util.function.Function<T, T> f) {
                 Object[] vs = ((Tuple)t).toArray();
                 vs[45] = f.apply(t.get_46());
@@ -1441,6 +1445,9 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
         });
     }
 
+    /**
+     * @return lens targetting field 47 of a tuple.
+     */
     public static final <T> Lens<_47<T>,T> _47() {
         return new Lens<_47<T>, T>(new java.util.function.Function<_47<T>, T>() {
             public T apply(_47<T> t) {
@@ -1448,6 +1455,7 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
             }
         }, new BiFunction<_47<T>, java.util.function.Function<T,T>, _47<T>>() {
             @SuppressWarnings("unchecked")
+            @Override
             public _47<T> apply(_47<T> t, java.util.function.Function<T, T> f) {
                 Object[] vs = ((Tuple)t).toArray();
                 vs[46] = f.apply(t.get_47());
@@ -1456,6 +1464,9 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
         });
     }
 
+    /**
+     * @return lens targetting field 48 of a tuple.
+     */
     public static final <T> Lens<_48<T>,T> _48() {
         return new Lens<_48<T>, T>(new java.util.function.Function<_48<T>, T>() {
             public T apply(_48<T> t) {
@@ -1463,6 +1474,7 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
             }
         }, new BiFunction<_48<T>, java.util.function.Function<T,T>, _48<T>>() {
             @SuppressWarnings("unchecked")
+            @Override
             public _48<T> apply(_48<T> t, java.util.function.Function<T, T> f) {
                 Object[] vs = ((Tuple)t).toArray();
                 vs[47] = f.apply(t.get_48());
@@ -1471,6 +1483,9 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
         });
     }
 
+    /**
+     * @return lens targetting field 49 of a tuple.
+     */
     public static final <T> Lens<_49<T>,T> _49() {
         return new Lens<_49<T>, T>(new java.util.function.Function<_49<T>, T>() {
             public T apply(_49<T> t) {
@@ -1478,6 +1493,7 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
             }
         }, new BiFunction<_49<T>, java.util.function.Function<T,T>, _49<T>>() {
             @SuppressWarnings("unchecked")
+            @Override
             public _49<T> apply(_49<T> t, java.util.function.Function<T, T> f) {
                 Object[] vs = ((Tuple)t).toArray();
                 vs[48] = f.apply(t.get_49());
@@ -1486,6 +1502,9 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
         });
     }
 
+    /**
+     * @return lens targetting field 50 of a tuple.
+     */
     public static final <T> Lens<_50<T>,T> _50() {
         return new Lens<_50<T>, T>(new java.util.function.Function<_50<T>, T>() {
             public T apply(_50<T> t) {
@@ -1493,6 +1512,7 @@ public final class Lens<T,F> extends Setter<T,F> implements java.util.function.F
             }
         }, new BiFunction<_50<T>, java.util.function.Function<T,T>, _50<T>>() {
             @SuppressWarnings("unchecked")
+            @Override
             public _50<T> apply(_50<T> t, java.util.function.Function<T, T> f) {
                 Object[] vs = ((Tuple)t).toArray();
                 vs[49] = f.apply(t.get_50());

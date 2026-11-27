@@ -1,19 +1,23 @@
 package fi.solita.utils.functional.lens;
 
+import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import java.lang.reflect.Proxy;
 import java.lang.reflect.Type;
 import java.util.Collection;
 import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
 import org.junit.Test;
 
+import fi.solita.utils.functional.Apply45;
 import fi.solita.utils.functional.Function3;
 import fi.solita.utils.functional.Tuple;
 import fi.solita.utils.functional.Tuple1;
@@ -22,6 +26,22 @@ import fi.solita.utils.functional.Tuple3;
 import fi.solita.utils.functional.lens.Builder.IncompleteException;
 
 public class BuilderTest {
+
+    @Test
+    public void tuple45BuilderPassesValuesToConstructorInOrder() throws Exception {
+        Object[] members = IntStream.range(0, 45)
+            .mapToObj(index -> (java.util.function.Function<Object[], Object>) values -> values[index])
+            .toArray();
+        Tuple memberTuple = Tuple.of(members);
+        Object constructor = Proxy.newProxyInstance(Apply45.class.getClassLoader(), new Class<?>[] {Apply45.class},
+            (proxy, method, args) -> args);
+        @SuppressWarnings("unchecked")
+        Builder<Object[]> builder = (Builder<Object[]>) Builder.class.getMethod("of", memberTuple.getClass(), Apply45.class)
+            .invoke(null, memberTuple, constructor);
+
+        Object[] values = IntStream.range(0, 45).boxed().toArray();
+        assertArrayEquals(values, builder.init(values).build());
+    }
     
     // Test classes
     static class Person {

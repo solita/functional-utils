@@ -5,10 +5,40 @@ import static org.junit.Assert.*;
 
 import java.util.*;
 import java.util.function.Supplier;
+import java.util.stream.IntStream;
 
 import org.junit.Test;
 
 public class CollectionsTest {
+
+    @Test
+    public void highArityCollectionsPreserveAllArguments() throws Exception {
+        for (int arity = 45; arity <= 50; arity++) {
+            Integer[] values = IntStream.range(0, arity).boxed().toArray(Integer[]::new);
+            List<Integer> expected = Arrays.asList(values);
+            Class<?>[] types = new Class<?>[arity];
+            Arrays.fill(types, Object.class);
+            assertEquals(expected, Collections.class.getMethod("newList", types).invoke(null, (Object[]) values));
+            assertEquals(new LinkedHashSet<>(expected),
+                Collections.class.getMethod("newSet", types).invoke(null, (Object[]) values));
+
+            Map<Integer, Integer> expectedMap = new LinkedHashMap<>();
+            for (Integer value : values) {
+                expectedMap.put(value, -value);
+            }
+            Arrays.fill(types, Map.Entry.class);
+            assertEquals(expectedMap,
+                Collections.class.getMethod("newMap", types).invoke(null, expectedMap.entrySet().toArray()));
+        }
+
+        Class<?>[] types = new Class<?>[51];
+        Arrays.fill(types, Object.class);
+        types[50] = Object[].class;
+        Object[] arguments = IntStream.range(0, 51).boxed().toArray();
+        arguments[50] = new Integer[] {50, 51};
+        assertEquals(Arrays.asList(IntStream.range(0, 52).boxed().toArray(Integer[]::new)),
+            Collections.class.getMethod("newList", types).invoke(null, arguments));
+    }
 
     @Test
     public void testEmptyList() {
